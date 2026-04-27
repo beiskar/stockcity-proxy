@@ -15,7 +15,7 @@ app.get("/search", async (req, res) => {
     const gameData = await gameRes.json();
     const game = gameData?.data?.[0];
     if (!game) return res.status(404).json({ error: "Game data not found" });
-    res.json({ universeId, name: game.name, playerCount: game.playing, price: Math.max(1, Math.round(game.playing * 0.1)) });
+    res.json({ universeId, name: game.name, playerCount: game.playing, price: Math.max(1, Math.round(game.playing * 0.01)) });
   } catch (err) {
     res.status(500).json({ error: "Server error" });
   }
@@ -27,7 +27,7 @@ app.get("/game/:universeId", async (req, res) => {
     const gameData = await gameRes.json();
     const game = gameData?.data?.[0];
     if (!game) return res.status(404).json({ error: "Not found" });
-    res.json({ universeId: req.params.universeId, name: game.name, playerCount: game.playing, price: Math.max(1, Math.round(game.playing * 0.1)) });
+    res.json({ universeId: req.params.universeId, name: game.name, playerCount: game.playing, price: Math.max(1, Math.round(game.playing * 0.01)) });
   } catch (err) {
     res.status(500).json({ error: "Server error" });
   }
